@@ -15,8 +15,8 @@ import java.util.List;
 @Configuration
 public class LoveAppVectorStoreConfig {
 
-    @Resource
-    private LoveAppDocumentLoader loveAppDocumentLoader;
+//    @Resource
+//    private LoveAppDocumentLoader loveAppDocumentLoader;
 
     @Resource
     private MyTokenTextSplitter myTokenTextSplitter;
@@ -29,12 +29,12 @@ public class LoveAppVectorStoreConfig {
         SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel)
                 .build();
         // 加载文档
-        List<Document> documents = loveAppDocumentLoader.loadMarkdowns();
+//        List<Document> documents = loveAppDocumentLoader.loadMarkdowns();
         //自主切分
-        List<Document> splitDocuments = myTokenTextSplitter.splitCustomized(documents);
+//        List<Document> splitDocuments = myTokenTextSplitter.splitCustomized(documents);
         //自动补充关键词的元信息
-        List<Document> enrichedDocuments = myKeywordEnricher.enrichDocuments(splitDocuments);
-        simpleVectorStore.add(enrichedDocuments);
+//        List<Document> enrichedDocuments = myKeywordEnricher.enrichDocuments(splitDocuments);
+//        simpleVectorStore.add(enrichedDocuments);
         return simpleVectorStore;
     }
 }

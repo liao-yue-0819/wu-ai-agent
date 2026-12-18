@@ -169,13 +169,26 @@ class LoveAppTest {
     }
 
     //
+//    @Test
+//    void retrievalAugmentationTest()
+//    {
+//        String chatId = UUID.randomUUID().toString();
+//        String message = "我是一个程序员，性格enfp, 今天26岁， 请跟你你资料库的女生档案，帮我推荐一个性格跟我比较搭的女生吧";
+////        String query = queryRewriter.doQueryRewrite(message);
+//        String answer =  loveApp.docChatWithRetrievalAugmentation(message, chatId);
+//        Assertions.assertNotNull(answer);
+//
+//
+//    }
+
+
     @Test
-    void retrievalAugmentationTest()
+    void testTools()
     {
         String chatId = UUID.randomUUID().toString();
-        String message = "我是一个程序员，性格enfp, 今天26岁， 请跟你你资料库的女生档案，帮我推荐一个性格跟我比较搭的女生吧";
+        String message = "帮我查下苏州今天的天气是怎样的";
 //        String query = queryRewriter.doQueryRewrite(message);
-        String answer =  loveApp.docChatWithRetrievalAugmentation(message, chatId);
+        String answer =  loveApp.getWeather(message, chatId);
         Assertions.assertNotNull(answer);
 
 

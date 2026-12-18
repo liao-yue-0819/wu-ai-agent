@@ -4,6 +4,7 @@ import com.example.wuaiagent.advisor.BannedWordsAdvisor;
 import com.example.wuaiagent.advisor.MyLoggerAdvisor;
 import com.example.wuaiagent.chatmemory.FileBasedChatMemory;
 import com.example.wuaiagent.factory.LoveAppRagCustomAdvisorFactory;
+import com.example.wuaiagent.tools.WeatherTools;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -75,6 +76,7 @@ public class LoveApp {
                         ,
                         new MyLoggerAdvisor()
                 )
+//                .defaultTools(new WeatherTools())
                 .build();
     }
 
@@ -157,6 +159,16 @@ public class LoveApp {
 //                .build();
         String content = chatClient.prompt()
                 .advisors(LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(simpleVectorStore, "女生档案 - 二次元篇."))
+                .user(message)
+                .call()
+                .content();
+        return content;
+    }
+
+
+    public String getWeather(String message, String chatId) {
+        String content = chatClient.prompt()
+                .tools(new WeatherTools())
                 .user(message)
                 .call()
                 .content();
